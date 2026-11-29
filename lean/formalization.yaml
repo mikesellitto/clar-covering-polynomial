@@ -37,7 +37,7 @@ project:
     is proved. The Lean kernel does each finite check. The proof does not use native_decide.
   authors: ["Mike Sellitto"]
   responsible_maintainers: ["Mike Sellitto"]
-  license: "MIT AND Apache-2.0"
+  license: "MIT"
 sources:
   - title: "Pull requests 81538 and 81549 of lefttosolve2/open-math-agents: Lean disproof of Conjecture 4.1 of arXiv:1912.03680"
     authors: ["xor2k (GitHub user)"]
@@ -59,7 +59,9 @@ sources:
       ClarLogConcaveConjecture (from main), and the header list of reading choices. Adapted
       from the proof file: 8 of the 16 declarations of General.lean, 27 of the 84
       declarations of Witness.lean, the names and roles of 5 data lists, the layout of the
-      files with bit masks, and the plan of Main.lean. New in this entry: the counterexample
+      files with bit masks, the plan of Main.lean, and 1 of the 22
+      declarations of Main.lean (lowerAll from L20). The parts that are copied or adapted
+      keep the licence Apache-2.0. The file LICENSES/Apache-2.0.txt has its text. New in this entry: the counterexample
       C52, the treatment of a Clar cover as a pair of a set of hexagons and a perfect
       matching, the verified bound for the number of perfect matchings, and the facts about
       lists that keep the memory use small. As far as we know, the disproof of the conjecture
