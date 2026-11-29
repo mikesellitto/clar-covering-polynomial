@@ -245,9 +245,7 @@ The finite facts in `Witness.lean` are facts about lists, not about finite sets.
 - The equivalence of `IsHexagonalSystem` and `IsClarCover` with the definitions of the paper is not formalized. A person must read the definitions to accept the translation.
 - No infinite family of counterexamples is proved.
 - We read the arXiv version of the paper only. We did not read the journal version.
-- The comparator tool did not run on this machine. `lean/comparator.json` is not tested.
-- The workflow `.github/workflows/palomar-preflight.yml` did not run. The repository has no remote.
-- `lean/formalization.yaml` was not tested against its schema.
+- The comparator tool did not run on our computer. It runs in the workflow `.github/workflows/palomar-preflight.yml` on GitHub. The workflow also checks `lean/formalization.yaml`.
 - The authors of the paper did not confirm the counterexample. Nobody contacted them.
 - No person checked the Lean proofs line by line. AI agents wrote them. See `lean/formalization.yaml`.
 
@@ -316,7 +314,7 @@ Statement (`lean/Challenge.lean` and `lean/ClarCovering/Defs.lean`, 10 definitio
 
 `lean/ClarCovering/Lower1.lean` to `Lower6.lean`: the layout (short lists of bit masks, one kernel check for each list) is adapted from the lists `c20_0` to `c20_32` and the theorems `factGood20_0` to `factGood20_32` of the proof file. The 57957 bit masks are new. The only lines that are identical to lines of the proof file are the lines `decide +kernel`.
 
-`lean/ClarCovering/Main.lean` (22 declarations): the plan of the proof is adapted. `lowerAll` has the role of `L20`. The other declarations and all theorem statements are new. The only identical lines are 5 lines `decide +kernel`.
+`lean/ClarCovering/Main.lean` (22 declarations): the plan of the proof is adapted. Adapted (1): `lowerAll` from `L20`. New (21): the other declarations. All theorem statements are new. The only identical lines are 5 lines `decide +kernel`.
 
 New files: `verify.py`, `lean/tools/gen.py`, `lean/tools/data.py`, `lean/Audit.lean`, this README.
 

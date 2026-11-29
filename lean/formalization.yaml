@@ -28,7 +28,9 @@ project:
     The Lean statement and the Lean proof are adapted from the Lean disproof of Conjecture 4.1
     of the same paper (sextet polynomials) in pull requests 81538 and 81549 of
     lefttosolve2/open-math-agents by the GitHub user xor2k (Apache-2.0). Six definitions are
-    copied, three definitions and 40 declarations of the proof files are adapted. The
+    copied. Three definitions and 41 declarations of the proof files are adapted (8 in
+    General.lean, 27 in Witness.lean, 5 in Data.lean, 1 in Main.lean). The layout of the
+    files Lower1.lean to Lower6.lean and the plan of the proof are adapted too. The
     counterexample, the count of Clar covers as pairs of a set of hexagons and a perfect
     matching, and the bound for perfect matchings are new. The unimodal conjecture of Zhang
     and Zhang for the same polynomial is not refuted. No infinite family of counterexamples
@@ -50,8 +52,9 @@ sources:
       counterexample has 42 hexagons. They do not treat the Clar covering polynomial. This
       entry adapts their Lean statement and their Lean proof to a different conjecture of the
       same paper (the third conjecture of Section 4, on the Clar covering polynomial) and to
-      a different system with 52 hexagons. Copied without change: the six definitions
-      unitVec, cellDir, corners, verts, dedges and IsHexagonalSystem, with four docstrings.
+      a different system with 52 hexagons. Copied: the Lean code of the six
+      definitions unitVec, cellDir, corners, verts, dedges and IsHexagonalSystem without
+      change, and four docstrings (one docstring has a small change).
       Adapted from the statement file: IsClarCover (from IsResonant), clarCount (from s),
       ClarLogConcaveConjecture (from main), and the header list of reading choices. Adapted
       from the proof file: 8 of the 16 declarations of General.lean, 27 of the 84
