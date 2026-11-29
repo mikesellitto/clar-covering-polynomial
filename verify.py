@@ -144,6 +144,31 @@ class System:
                     return False
         return True
 
+    def unit_pairs_without_edge(self):
+        """The number of pairs of vertices at distance 1 that are not joined by an edge."""
+        vs = set(self.verts)
+        es = set(self.edges)
+        return sum(1 for v in self.verts for d in UNIT
+                   if add(v, d) in vs and v < add(v, d) and (v, add(v, d)) not in es)
+
+    def six_cycles(self):
+        """The number of cycles of length 6 of the graph."""
+        count = 0
+
+        def walk(start, path):
+            nonlocal count
+            v = path[-1]
+            for w in self.nb[v]:
+                if len(path) == 6:
+                    if w == start:
+                        count += 1
+                elif w not in path:
+                    walk(start, path + [w])
+
+        for v in range(self.n):
+            walk(v, [v])
+        return count // 12
+
     def bipartition(self):
         col = [-1] * self.n
         col[0] = 0
@@ -371,8 +396,13 @@ def main():
         ok &= val
         print('  %-48s %s' % (name, 'OK' if val else 'FAIL'))
 
-    print('  Information: each pair of vertices at distance 1 is an edge: %s'
-          % s.graph_is_induced())
+    pairs = s.unit_pairs_without_edge()
+    cyc = s.six_cycles()
+    ok &= pairs == 15 and cyc == len(s.cells)
+    print('  Pairs of vertices at distance 1 without an edge: %d (expected 15) %s'
+          % (pairs, 'OK' if pairs == 15 else 'FAIL'))
+    print('  Cycles of length 6 in the graph: %d (expected %d, the hexagons) %s'
+          % (cyc, len(s.cells), 'OK' if cyc == len(s.cells) else 'FAIL'))
     cs = set(s.cells)
     deg = [sum(add(c, d) in cs for d in CELLDIR) for c in s.cells]
     tree = sum(deg) == 2 * (len(cs) - 1)

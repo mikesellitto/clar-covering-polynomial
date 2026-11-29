@@ -17,7 +17,8 @@ project:
     values c(C52, 25) = 62832 and c(C52, 26) = 201. Lean does not prove these exact values.
     A hexagonal system is given in Lean by the finite set of the centres of its hexagons in
     the triangular lattice. The Lean predicate IsHexagonalSystem says that the set is not
-    empty, that the hexagons are connected by shared edges, and that the Euler formula
+    empty, that each element is the centre of a lattice hexagon (3 divides a - b), that the
+    hexagons are connected by shared edges, and that the Euler formula
     V - E + h = 1 holds (no hole). The equivalence of this predicate with the definition of
     the paper is not formalized. The argument that each hexagon component of a Clar cover is a
     hexagon of the system is not formalized. The unimodal conjecture of Zhang and Zhang for the
@@ -145,8 +146,12 @@ automation:
     the checks in the README. The translation of the conjecture into Lean was made by AI
     agents. A person must read the definitions in Challenge.lean to accept the translation.
 review:
-  status: "unreviewed"
+  status: "agent-reviewed"
   notes: >-
-    No person with expert knowledge reviewed the work. The authors of the paper did not
-    confirm the counterexample. The program verify.py calculates the polynomial with three
-    methods that do not use the search program.
+    A separate AI reviewer agent compared the Lean definitions with the TeX source of the
+    paper, wrote its own program for the polynomial of the counterexample, repeated the axiom
+    audit and compared the statements of Challenge.lean with the proof files. It found no
+    error in the mathematics, in the Lean statements or in the numbers. It found errors in the
+    text, and the text was corrected. No person with expert knowledge reviewed the work. The
+    authors of the paper did not confirm the counterexample. The repository named in the
+    first source did not exist as a remote when this file was written.

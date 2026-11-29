@@ -92,6 +92,7 @@ Properties of C52 (the program `verify.py` checks each one):
 - No three hexagons are in a line.
 - The graph of adjacent hexagons is a tree. It has 12 vertices of degree 1, 30 vertices of degree 2 and 10 vertices of degree 3.
 - C52 has a Kekulé structure. The number of Kekulé structures is 123851055673.
+- The graph of C52 has exactly 52 cycles of length 6. They are the 52 hexagons.
 - C52 has 15 pairs of vertices at distance 1 that are not joined by an edge. This is permitted. The graph of a hexagonal system contains only the sides of its hexagons. The benzenoid [5]helicene has the same property.
 
 ## The numbers
@@ -192,13 +193,13 @@ Notes on the statements.
 What Lean does not check about the words "hexagonal system":
 
 - Lean does not contain the definition of the paper (a plane graph in which every interior face is a regular hexagon). Lean checks the four parts of `IsHexagonalSystem` for C52. The argument that these four parts are equivalent to the definition of the paper is in the header of `lean/Challenge.lean`. It is not formalized. The essential steps are these: a plane graph with regular unit hexagons as interior faces is a part of the hexagonal lattice, and the Euler formula says that there is no bounded face other than the hexagons of `H`.
-- Lean does not prove that each hexagon component of a Clar cover is a hexagon of the system. The argument is: a cycle of length 6 of the hexagonal lattice bounds a lattice hexagon, and this hexagon belongs to the system because the system has no hole.
+- Lean does not prove that each hexagon component of a Clar cover is a hexagon of the system. The argument is: a cycle of length 6 of the hexagonal lattice bounds a lattice hexagon, and this hexagon belongs to the system because the system has no hole. For C52 the program `verify.py` confirms this by a count: the graph of C52 has exactly 52 cycles of length 6.
 - Lean does not state that C52 is cata-condensed or that no three hexagons are in a line. The program `verify.py` checks the two properties. The Lean proof does not need them.
 
 How the Lean proof works.
 
 - Lower bounds (`length_le_clarCount`, `lower_bound`). The file `Data.lean` contains a Kekulé structure K of C52 in which each hexagon is alternating: each hexagon contains three edges of K. Let S be a set of pairwise disjoint hexagons. Remove from K the edges inside the hexagons of S. The result is a perfect matching of the other vertices. Thus each set S gives a Clar cover, and different sets give different Clar covers. The files `Lower1.lean` to `Lower6.lean` list the 57957 sets of 25 pairwise disjoint hexagons as bit masks, in 232 short lists. The kernel checks each short list with the function `chunkB`: the list is strictly increasing, and each bit mask gives 25 hexagons of which no two share an edge.
-- Upper bounds (`upper_bound`). The 52 hexagons are divided into 27 parts. A part is one hexagon or two hexagons that share an edge. A set of pairwise disjoint hexagons has at most one hexagon in each part. Thus a set of 26 pairwise disjoint hexagons misses at most one part. The function `enumParts` enumerates these sets, and the theorem `enumParts_complete` shows that the enumeration is complete. For each set, the function `pmCount` gives an upper bound for the number of perfect matchings of the other vertices (`pmCount_sound`). The kernel calculates the sum of the bounds. The sum is 201 for 26 hexagons and 1 for 27 hexagons. The enumeration gives 174 sets of 26 hexagons and 1 set of 27 hexagons.
+- Upper bounds (`upper_bound`). The 52 hexagons are divided into 27 parts. A part is one hexagon or two hexagons that share an edge. A set of pairwise disjoint hexagons has at most one hexagon in each part. Thus a set of 26 pairwise disjoint hexagons misses at most one part. The function `enumParts` enumerates these sets, and the theorem `enumParts_complete` shows that the enumeration is complete. For each set, the function `pmCount` gives an upper bound for the number of perfect matchings of the other vertices (`pmCount_sound`). The kernel checks that the sum of the bounds is at most 201 for 26 hexagons and at most 1 for 27 hexagons. A program outside Lean finds that the enumeration gives 174 sets of 26 hexagons and 1 set of 27 hexagons.
 
 ## Computed data that Lean does not check
 
@@ -229,7 +230,7 @@ Lean `v4.36.0` and Mathlib `v4.36.0`.
 cd lean && lake exe cache get && lake build && lake env lean Audit.lean
 ```
 
-On our machine the full build of the library took 415 seconds of wall time on 16 shared efficiency cores, after Mathlib was present. The maximum resident memory of the build was approximately 5.0 GB. The files `Lower1.lean` to `Lower6.lean` took 49 to 67 seconds each, `Witness.lean` took 58 seconds and `Main.lean` took 35 seconds.
+The numbers of this paragraph come from one build log that is not in the repository. On our machine the full build of the library took 415 seconds of wall time on 16 shared efficiency cores, after Mathlib was present. The maximum resident memory of the build was approximately 5.0 GB. The files `Lower1.lean` to `Lower6.lean` took 49 to 67 seconds each, `Witness.lean` took 58 seconds and `Main.lean` took 35 seconds.
 
 The finite facts in `Witness.lean` are facts about lists, not about finite sets. A first version with facts about finite sets needed more than 8 GB of memory.
 
@@ -254,7 +255,7 @@ The finite facts in `Witness.lean` are facts about lists, not about finite sets.
 
 As far as we know, the counterexample is new. We found no earlier statement that this conjecture is false.
 
-A related result exists. On 2026-11-29 the GitHub user xor2k opened the pull requests 81538 (statement) and 81549 (proof) in the repository `lefttosolve2/open-math-agents`. They disprove Conjecture 4.1 of the same paper: the sextet polynomial of a hexagonal system has log-concave coefficients. Their counterexample has 42 hexagons. The pull requests do not mention the Clar covering polynomial. This repository is about a different conjecture (the third conjecture of the same section) and a different system.
+A related result exists. On 2026-11-29 the GitHub user xor2k opened the pull requests 81538 (statement, merged at 15:54 UTC) and 81549 (proof, open at 18:30 UTC) in the repository `lefttosolve2/open-math-agents`. They disprove Conjecture 4.1 of the same paper: the sextet polynomial of a hexagonal system has log-concave coefficients. Their counterexample has 42 hexagons. The pull requests do not mention the Clar covering polynomial. This repository is about a different conjecture (the third conjecture of the same section) and a different system.
 
 The independence polynomial of a tree is not always log-concave (O. Kadrawi, V. E. Levit, arXiv:2305.01784, and later papers). The counterexample of this repository is related: the tree of hexagons of C52 has an independence polynomial σ such that σ(x + 1) is not log-concave. We found no paper that draws the consequence for Clar covering polynomials.
 
@@ -265,7 +266,7 @@ These searches ran on 2026-11-29.
 - arXiv API: the latest version of arXiv:1912.03680 is v2 (2019-12-10). The latest version of arXiv:2303.14671 is v2 (2024-06-16). We searched its TeX source for "still open" and "Clar cover".
 - GitHub code search for "1912.03680", "Clar covering polynomial" and "Zhang-Zhang polynomial" (17:14 UTC). No result.
 - GitHub search of pull requests for "Clar covering polynomial" (no result), "Clar covering" (10 results, not related), "Zhang-Zhang polynomial" (1 result, not related) and "1912.03680" (the pull requests 81538 and 81549). GitHub search of repositories for the same four phrases. No result.
-- Pull requests of `lefttosolve2/open-math-agents`, all states (17:13 UTC, and again at RACETIME UTC): "1912.03680" (81538 and 81549 only), "Clar" (no result), "sextet" (81538 and 81549 only), "hexagonal system" (81538, 81549 and three pull requests that are not related), "2303.14671" (no result), "log-concave" and "Zhang-Zhang" (results on other problems).
+- Pull requests of `lefttosolve2/open-math-agents`, all states (17:13 UTC, and again at 18:30 UTC): "1912.03680" (81538 and 81549 only), "Clar" (no result), "sextet" (81538 and 81549 only), "hexagonal system" (81538, 81549 and three pull requests that are not related), "2303.14671" (no result), "log-concave" and "Zhang-Zhang" (results on other problems).
 - The statement file and the proof file of the pull requests 81538 and 81549 were read. They contain no statement on Clar covering polynomials.
 - Pull requests of `the-omega-institute/trureturing` for "1912.03680" and "Clar covering". No result.
 - Two local lists of the files of these two repositories. No file name contains 1912.03680, "sextet", "zhang-zhang" or "clar" as a word.
