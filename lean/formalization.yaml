@@ -37,30 +37,30 @@ project:
   responsible_maintainers: ["Mike Sellitto"]
   license: "MIT AND Apache-2.0"
 sources:
-  - title: "A counterexample to the log-concavity conjecture of Li, Liu and Wang for Clar covering polynomials"
-    id: "https://github.com/mikesellitto/clar-covering-polynomial"
-    type: "original-proof"
-    relationship: "other"
+  - title: "Pull requests 81538 and 81549 of lefttosolve2/open-math-agents: Lean disproof of Conjecture 4.1 of arXiv:1912.03680"
+    authors: ["xor2k (GitHub user)"]
+    id: "https://github.com/lefttosolve2/open-math-agents/pull/81549"
+    type: "lean-formalization"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    license: "Apache-2.0"
     note: >-
-      The disproof of this conjecture is first presented by this formalization, as far as we
-      know. The Lean statement and the Lean proof are not original in full. They are adapted
-      from the Lean disproof of Conjecture 4.1 of the same paper in pull requests 81538 and
-      81549 of lefttosolve2/open-math-agents (GitHub user xor2k, Apache-2.0). See the third
-      source and the section "Licence and credit" of the README for the exact inventory. New
-      in this formalization: the counterexample C52, the treatment of a Clar cover as a pair
-      of a set of hexagons and a perfect matching, the verified bound for the number of
-      perfect matchings, and the facts about lists that keep the memory use small. Searches
-      on 2026-11-29 found no earlier statement that this conjecture is false. The searches
-      were: the Semantic Scholar list of the works that cite arXiv:1912.03680 (9 entries) and
-      of the works that cite arXiv:2303.14671 (6 entries). GitHub code search for
-      "1912.03680", "Clar covering polynomial" and "Zhang-Zhang polynomial". GitHub search of
-      pull requests and repositories for the same phrases. Pull requests of
-      lefttosolve2/open-math-agents for "1912.03680", "Clar", "log-concave", "sextet",
-      "hexagonal system", "Zhang-Zhang", "benzenoid" and "2303.14671" (last at 18:30 UTC).
-      Pull requests of the-omega-institute/trureturing for "1912.03680" and "Clar covering".
-      Two local file lists of these two repositories. The full Palomar registry (1594
-      entries) and its list of recent entries. The README gives the details and the limits.
-    license: "MIT AND Apache-2.0"
+      These pull requests (opened on 2026-11-29) disprove Conjecture 4.1 of arXiv:1912.03680:
+      the sextet polynomial of a hexagonal system has log-concave coefficients. Their
+      counterexample has 42 hexagons. They do not treat the Clar covering polynomial. This
+      entry adapts their Lean statement and their Lean proof to a different conjecture of the
+      same paper (the third conjecture of Section 4, on the Clar covering polynomial) and to
+      a different system with 52 hexagons. Copied without change: the six definitions
+      unitVec, cellDir, corners, verts, dedges and IsHexagonalSystem, with four docstrings.
+      Adapted from the statement file: IsClarCover (from IsResonant), clarCount (from s),
+      ClarLogConcaveConjecture (from main), and the header list of reading choices. Adapted
+      from the proof file: 8 of the 16 declarations of General.lean, 27 of the 84
+      declarations of Witness.lean, the names and roles of 5 data lists, the layout of the
+      files with bit masks, and the plan of Main.lean. New in this entry: the counterexample
+      C52, the treatment of a Clar cover as a pair of a set of hexagons and a perfect
+      matching, the verified bound for the number of perfect matchings, and the facts about
+      lists that keep the memory use small. As far as we know, the disproof of the conjecture
+      on the Clar covering polynomial is new. The README lists the searches of 2026-11-29.
   - title: "Analytic properties of sextet polynomials of hexagonal systems"
     authors: ["Guanru Li", "Lily Li Liu", "Yi Wang"]
     id: "arXiv:1912.03680"
@@ -73,26 +73,6 @@ sources:
       suggest the following log-concave conjecture." The paper does not say which numerical
       results. We read the arXiv version only. The journal version is in J. Math. Chem.
       (2021), DOI 10.1007/s10910-021-01213-x.
-  - title: "Pull requests 81538 and 81549 of lefttosolve2/open-math-agents: Lean disproof of Conjecture 4.1 of arXiv:1912.03680"
-    authors: ["xor2k (GitHub user)"]
-    id: "https://github.com/lefttosolve2/open-math-agents/pull/81549"
-    type: "lean-formalization"
-    relationship: "other"
-    author_endorsement: "not-contacted"
-    license: "Apache-2.0"
-    note: >-
-      These pull requests (opened on 2026-11-29) disprove a different conjecture of the same
-      paper: Conjecture 4.1, the sextet polynomial of a hexagonal system has log-concave
-      coefficients. Their counterexample has 42 hexagons. They do not treat the Clar covering
-      polynomial. The Lean code of this entry is adapted from them. Copied without change: the
-      six definitions unitVec, cellDir, corners, verts, dedges and IsHexagonalSystem, with four
-      docstrings. Adapted from the statement file: IsClarCover (from IsResonant), clarCount
-      (from s), ClarLogConcaveConjecture (from main), and the header list of reading choices.
-      Adapted from the proof file: 8 of the 16 declarations of General.lean, 27 of the 84
-      declarations of Witness.lean, the names and roles of 5 data lists, the layout of the
-      files with bit masks, and the plan of Main.lean. The relationship is "other" only
-      because the registry permits no other value beside an original-proof source. In plain
-      words, the relationship is "adapts".
   - title: "A relation between the cube polynomials of partial cubes and the clique polynomials of their crossing graphs"
     authors: ["Yan-Ting Xie", "Yong-De Feng", "Shou-Jun Xu"]
     id: "arXiv:2303.14671"
