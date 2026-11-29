@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "A counterexample to the log-concavity conjecture of Li, Liu and Wang for Clar covering polynomials"
+  description: >-
+    A hexagonal system (benzenoid system) is a finite connected plane graph without cut
+    vertices in which every interior face is a regular hexagon of side length 1. A Clar cover
+    of a hexagonal system H is a spanning subgraph such that each component is a hexagon or an
+    edge. c(H, k) is the number of Clar covers with exactly k hexagons. The Clar covering
+    polynomial (Zhang-Zhang polynomial) is the sum of c(H, k) x^k. G. Li, L. L. Liu and Y. Wang
+    (arXiv:1912.03680, Section 4, third conjecture, number 4.3 in the arXiv version)
+    conjectured that the Clar covering polynomial of a hexagonal system has log-concave
+    coefficients. This formalization proves in Lean 4 that the conjecture is false. The
+    counterexample is a cata-condensed hexagonal system C52 with 52 hexagons, 210 vertices and
+    261 edges. Lean proves c(C52, 27) = 1, c(C52, 26) <= 201 and c(C52, 25) >= 57957. Thus
+    c(C52, 26)^2 < c(C52, 25) c(C52, 27). A computer program outside Lean gives the exact
+    values c(C52, 25) = 62832 and c(C52, 26) = 201. Lean does not prove these exact values.
+    A hexagonal system is given in Lean by the finite set of the centres of its hexagons in
+    the triangular lattice. The Lean predicate IsHexagonalSystem says that the set is not
+    empty, that the hexagons are connected by shared edges, and that the Euler formula
+    V - E + h = 1 holds (no hole). The equivalence of this predicate with the definition of
+    the paper is not formalized. The argument that each hexagon component of a Clar cover is a
+    hexagon of the system is not formalized. The unimodal conjecture of Zhang and Zhang for the
+    same polynomial is not refuted. No infinite family of counterexamples is proved. The Lean
+    kernel does each finite check. The proof does not use native_decide.
+  authors: ["Mike Sellitto"]
+  responsible_maintainers: ["Mike Sellitto"]
+  license: "MIT"
+sources:
+  - title: "A counterexample to the log-concavity conjecture of Li, Liu and Wang for Clar covering polynomials"
+    id: "https://github.com/mikesellitto/clar-covering-polynomial"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      As far as we know, the counterexample is new. Searches on 2026-11-29 found no earlier
+      statement that this conjecture is false. The searches were: the Semantic Scholar list of
+      the works that cite arXiv:1912.03680 (9 entries) and of the works that cite
+      arXiv:2303.14671 (6 entries). GitHub code search for "1912.03680", "Clar covering
+      polynomial" and "Zhang-Zhang polynomial". GitHub search of pull requests and repositories
+      for the same phrases. Pull requests of lefttosolve2/open-math-agents for "1912.03680",
+      "Clar", "log-concave", "sextet", "hexagonal system", "Zhang-Zhang" and "2303.14671". Pull
+      requests of the-omega-institute/trureturing for "1912.03680" and "Clar covering". Two
+      local file lists of these two repositories. The full Palomar registry (1594 entries) and
+      its list of recent entries. The README gives the details and the limits. Six short Lean
+      definitions of the statement are copied from the Apache-2.0 repository
+      lefttosolve2/open-math-agents (see the third source). The README has a section on the
+      licence and the credit.
+  - title: "Analytic properties of sextet polynomials of hexagonal systems"
+    authors: ["Guanru Li", "Lily Li Liu", "Yi Wang"]
+    id: "arXiv:1912.03680"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The source of the definitions and of the conjecture. The conjecture is the third
+      conjecture of Section 4 (TeX label ccp-lc, number 4.3 in the arXiv version v2). The paper
+      says: "Numerical results suggest the following log-concave conjecture." The paper does
+      not say which numerical results. We read the arXiv version only. The journal version is
+      in J. Math. Chem. (2021), DOI 10.1007/s10910-021-01213-x.
+  - title: "Pull requests 81538 and 81549 of lefttosolve2/open-math-agents: disproof of Conjecture 4.1 of arXiv:1912.03680"
+    id: "https://github.com/lefttosolve2/open-math-agents/pull/81549"
+    type: "formalization"
+    relationship: "other"
+    note: >-
+      These pull requests of the GitHub user xor2k (opened on 2026-11-29) disprove a different
+      conjecture of the same paper: Conjecture 4.1, the sextet polynomial of a hexagonal system
+      has log-concave coefficients. Their counterexample has 42 hexagons. They do not treat
+      the Clar covering polynomial. This entry is about the third conjecture of the same
+      section. The six Lean definitions unitVec, cellDir, corners, verts, dedges and
+      IsHexagonalSystem of this entry are copied from the statement file of pull request 81538
+      (Apache License 2.0), so that a reader can compare the two statements. The method of the
+      bounds follows the description of pull request 81549. The Lean proofs of this entry were
+      written independently.
+  - title: "A relation between the cube polynomials of partial cubes and the clique polynomials of their crossing graphs"
+    authors: ["Yan-Ting Xie", "Yong-De Feng", "Shou-Jun Xu"]
+    id: "arXiv:2303.14671"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      It repeats the conjecture (J. Graph Theory 106 (2024) 907-922) and says that the
+      conjecture is still open. We read the TeX source of the arXiv version v2 only.
+related_formalizations: []
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C31", "05C70", "92E10", "05A20"]
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+  - declaration: "ClarCovering.C52_card"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "ClarCovering.C52_verts_card"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "ClarCovering.C52_dedges_card"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "ClarCovering.C52_isHexagonalSystem"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "ClarCovering.clarCount_C52_zero_pos"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "ClarCovering.clarCount_C52_27"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "ClarCovering.clarCount_C52_26_le"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "ClarCovering.le_clarCount_C52_25"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "ClarCovering.C52_not_logConcave"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "ClarCovering.clarLogConcaveConjecture_false"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "claude-code"
+      tool_setup: >-
+        AI agents (Claude, model claude-fable-5-2, in Claude Code) found the counterexample
+        with a search program, wrote the Lean definitions (except the six copied definitions),
+        the Lean proofs, the program verify.py and the text. The human author gave the goal
+        and the requirements and made the decisions on publication.
+  notes: >-
+    The human author did not check the mathematics or the Lean proofs line by line. No human
+    checked the proof line by line. The evidence for the result is the Lean kernel check and
+    the checks in the README. The translation of the conjecture into Lean was made by AI
+    agents. A person must read the definitions in Challenge.lean to accept the translation.
+review:
+  status: "unreviewed"
+  notes: >-
+    No person with expert knowledge reviewed the work. The authors of the paper did not
+    confirm the counterexample. The program verify.py calculates the polynomial with three
+    methods that do not use the search program.

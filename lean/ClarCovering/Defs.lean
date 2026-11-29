@@ -1,0 +1,135 @@
+module
+
+public import Mathlib
+
+/-!
+# A counterexample to the log-concavity conjecture of Li, Liu and Wang for Clar covering polynomials
+
+Source: Guanru Li, Lily Li Liu, Yi Wang, "Analytic properties of sextet polynomials of hexagonal
+systems", arXiv:1912.03680v2. Semantic Scholar gives the journal version as J. Math. Chem. (2021),
+DOI 10.1007/s10910-021-01213-x. We read the arXiv version only.
+
+The paper gives these definitions (Section 1, Section 2 and Section 4).
+
+> A benzenoid system or hexagonal system is a finite connected plane graph without cut vertices in
+> which every interior face is bounded by a regular hexagon of side length 1.
+
+> Let H be a hexagonal system with at least one Kekulé structure (or perfect matching in graph
+> theory). A Clar cover of H is a spanning subgraph of H each (connected) component of which is
+> either a hexagon or an edge. A resonant pattern of H is a set of hexagons of a Clar cover of H.
+> The Clar number C(H) of H is the maximum number of hexagons in a resonant pattern of H.
+
+> Let a_0, a_1, …, a_n be a finite sequence of nonnegative numbers. […] We say that the sequence
+> is log-concave if a_{k−1} a_{k+1} ≤ a_k^2 for 0 < k < n […]
+
+> In 1996, H. Zhang and F. Zhang [ZZ96a] introduced the concept of Clar covering polynomial
+> χ(H, x) of a hexagonal system H: χ(H, x) = ∑_{k=0}^{C(H)} c(H, k) x^k, where c(H, k) denote the
+> number of Clar covers of H having precisely k hexagons.
+
+The conjecture is this. It is the third conjecture of Section 4 of the arXiv version. Its TeX
+label is `ccp-lc`. The arXiv version gives it the number 4.3.
+
+> Numerical results suggest the following log-concave conjecture.
+> Conjecture. The Clar covering polynomial of a hexagonal system has log-concave coefficients.
+
+This file gives a counterexample. The counterexample is the hexagonal system `C52` with 52
+hexagons. The Clar number of `C52` is 27. The number `c(C52, 27)` is 1. The number `c(C52, 26)` is
+at most 201. The number `c(C52, 25)` is at least 57957. Thus `c(C52, 26)^2 < c(C52, 25) c(C52, 27)`.
+The index `k = 26` satisfies `0 < k < 27`.
+
+How this file states the definitions.
+
+* The six definitions `unitVec`, `cellDir`, `corners`, `verts`, `dedges` and `IsHexagonalSystem`
+  are copied from the file `statements/arxiv-1912.03680.lean` of pull request 81538 of the
+  repository lefttosolve2/open-math-agents (author: GitHub user xor2k, licence Apache-2.0). That
+  file states Conjecture 4.1 of the same paper (sextet polynomials). The copy lets a reader compare
+  the two statements. The docstrings are new.
+* The points of the triangular lattice are the pairs in `ℤ × ℤ`. The basis vectors have an angle of
+  60 degrees. The six unit vectors are the elements of `unitVec`. A point `(a, b)` with `3 ∣ a - b`
+  is the centre of a hexagon. Each other point is a vertex of the hexagonal lattice. The hexagon
+  with the centre `c` has the six corners `c + d` with `d ∈ unitVec`. Two hexagons share an edge if
+  and only if the difference of the centres is an element of `cellDir`. Two different hexagons that
+  do not share an edge have no common corner.
+* A hexagonal system is given by the finite set `H` of the centres of its hexagons. The graph of
+  `H` has the corners of the hexagons of `H` as vertices and the sides of the hexagons of `H` as
+  edges. `verts H` is the set of vertices. `dedges H` holds each edge in the two directions.
+* `IsHexagonalSystem H` has four parts. `H` is not empty. Each element of `H` is a centre. `H` is
+  connected by steps between hexagons that share an edge. The equation
+  `2 * V + 2 * h = card (dedges H) + 2` holds. The last part is the Euler formula `V - E + h = 1`.
+  It says that each bounded face of the graph is a hexagon of `H`. Thus the union of the hexagons
+  has no hole. A connected set of hexagons without a hole gives a connected plane graph without cut
+  vertices. Lean checks the four parts for `C52`. Lean does not prove that the four parts are
+  equivalent to the definition of the paper.
+* `IsClarCover H S M` says that the pair `(S, M)` is a Clar cover of `H`. `S` is the set of the
+  hexagon components. The hexagons of `S` are pairwise disjoint. `M` is the set of the edge
+  components. `M` holds each of its edges in the two directions. `M` is a perfect matching of the
+  graph that remains after the removal of the vertices of the hexagons of `S`. A hexagon component
+  of a Clar cover is a cycle of length 6 of the graph. Each cycle of length 6 of the hexagonal
+  lattice bounds a hexagon. This hexagon is an element of `H`, because the system has no hole. Lean
+  does not prove this last argument.
+* `clarCount H k` is the number `c(H, k)` of the paper.
+* `ClarLogConcaveConjecture` is the conjecture. The inequality is
+  `c(H, k) c(H, k + 2) ≤ c(H, k + 1)^2` for all `k ≥ 0`. For `k + 2 > C(H)` the inequality is
+  true, because `c(H, k + 2) = 0`. The paper defines Clar covers for a hexagonal system with at
+  least one Kekulé structure. Thus the Lean statement has the hypothesis `0 < clarCount H 0`.
+  The number `clarCount H 0` is the number of Kekulé structures.
+-/
+
+@[expose] public section
+
+namespace ClarCovering
+
+/-- The six unit vectors of the triangular lattice `ℤ × ℤ`. -/
+def unitVec : Finset (ℤ × ℤ) := {(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)}
+
+/-- The six differences between the centres of two hexagons that share an edge. -/
+def cellDir : Finset (ℤ × ℤ) := {(2, -1), (1, 1), (-1, 2), (-2, 1), (-1, -1), (1, -2)}
+
+/-- The six corners of the hexagon with the centre `c`. -/
+def corners (c : ℤ × ℤ) : Finset (ℤ × ℤ) := unitVec.image fun d => c + d
+
+/-- The vertices of the graph of the set `H` of hexagons. -/
+def verts (H : Finset (ℤ × ℤ)) : Finset (ℤ × ℤ) := H.biUnion corners
+
+/-- The edges of the graph of `H`. Each edge occurs in the two directions. An edge joins two
+corners of one hexagon of `H` that differ by a unit vector. -/
+def dedges (H : Finset (ℤ × ℤ)) : Finset ((ℤ × ℤ) × (ℤ × ℤ)) :=
+  H.biUnion fun c => (corners c ×ˢ corners c).filter fun p => p.2 - p.1 ∈ unitVec
+
+/-- `H` is the set of the centres of the hexagons of a hexagonal system. -/
+def IsHexagonalSystem (H : Finset (ℤ × ℤ)) : Prop :=
+  H.Nonempty ∧ (∀ c ∈ H, (3 : ℤ) ∣ c.1 - c.2) ∧
+    (∀ c ∈ H, ∀ d ∈ H, Relation.ReflTransGen (fun x y => y ∈ H ∧ y - x ∈ cellDir) c d) ∧
+    2 * (verts H).card + 2 * H.card = (dedges H).card + 2
+
+/-- The pair `(S, M)` is a Clar cover of `H`. `S` is a set of pairwise disjoint hexagons of `H`.
+`M` is a set of edges of `H`, and `M` holds each of its edges in the two directions. No edge of `M`
+meets a hexagon of `S`. Each vertex outside the hexagons of `S` is the start of exactly one
+directed edge of `M`. -/
+def IsClarCover (H S : Finset (ℤ × ℤ)) (M : Finset ((ℤ × ℤ) × (ℤ × ℤ))) : Prop :=
+  S ⊆ H ∧ (∀ c ∈ S, ∀ d ∈ S, c ≠ d → Disjoint (corners c) (corners d)) ∧
+    M ⊆ dedges H ∧ (∀ e ∈ M, (e.2, e.1) ∈ M) ∧ (∀ e ∈ M, e.1 ∉ verts S) ∧
+    ∀ v ∈ verts H, v ∉ verts S → ∃! e, e ∈ M ∧ e.1 = v
+
+/-- `clarCount H k` is `c(H, k)`: the number of Clar covers of `H` with exactly `k` hexagons. -/
+noncomputable def clarCount (H : Finset (ℤ × ℤ)) (k : ℕ) : ℕ :=
+  Set.ncard {p : Finset (ℤ × ℤ) × Finset ((ℤ × ℤ) × (ℤ × ℤ)) |
+    IsClarCover H p.1 p.2 ∧ p.1.card = k}
+
+/-- The conjecture: the Clar covering polynomial of a hexagonal system has log-concave
+coefficients. -/
+def ClarLogConcaveConjecture : Prop :=
+  ∀ H : Finset (ℤ × ℤ), IsHexagonalSystem H → 0 < clarCount H 0 →
+    ∀ k : ℕ, clarCount H k * clarCount H (k + 2) ≤ clarCount H (k + 1) ^ 2
+
+/-- The centres of the 52 hexagons of the counterexample. -/
+def C52 : Finset (ℤ × ℤ) :=
+  {(-5, 4), (-3, 3), (-2, 1), (0, 0), (-3, 0), (1, 1), (-2, -2), (3, 0), (4, 1), (6, 0), (3, 3),
+   (7, 1), (7, -2), (1, 4), (9, 0), (6, 3), (9, -3), (6, -3), (0, 6), (10, 1), (7, 4), (10, -5),
+   (7, -5), (-2, 7), (12, 0), (6, 6), (12, -6), (6, -6), (-3, 9), (-3, 6), (13, 1), (7, 7),
+   (13, -8), (7, -8), (-5, 10), (-5, 7), (15, 0), (12, 3), (9, 6), (6, 9), (15, -9), (12, -9),
+   (9, -9), (6, -9), (16, 1), (13, 4), (10, 7), (7, 10), (16, -8), (13, -11), (10, -11), (4, -8)}
+
+end ClarCovering
+
+end
