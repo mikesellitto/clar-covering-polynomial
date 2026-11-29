@@ -6,6 +6,27 @@ public import ClarCovering.Defs
 # General lemmas
 
 This file does not depend on the counterexample.
+
+Credit and licence. A part of this file is adapted from the file `proofs/arxiv-1912.03680.lean`
+of pull request 81549 of lefttosolve2/open-math-agents (author: GitHub user xor2k, licence
+Apache-2.0, https://github.com/lefttosolve2/open-math-agents/pull/81549). That file disproves
+Conjecture 4.1 of the same paper. The first 220 lines of that file and the list of its
+declarations were read before this file was written. These declarations are adapted from it,
+with these counterparts:
+
+* `cover_of_kekule` from `resonant_of_matching`,
+* `incB` and `incB_nodup` from `sortedB` and `sortedB_pairwise` (almost without change),
+* `enumParts` from `enum`,
+* `card_le_length_parts` from `card_le_parts`,
+* `enumParts_complete` from `enum_complete`,
+* `clarSet_finite` from `finiteA`,
+* `length_le_clarCount` from `lower`.
+
+A comparison of commit 4344213 (before this note was added) gave this result: of the 281 lines
+of this file with more than 12 characters, 45 lines are identical to lines of that file. These declarations are new: `mem_verts`, `dedges_fst_mem`, `restrictK`, `matchings`,
+`pmCount`, `encard_exists_mem_le`, `matchings_empty`, `pmCount_sound`.
+
+Licence of this file: MIT, with Apache-2.0 for the adapted parts.
 -/
 
 @[expose] public section

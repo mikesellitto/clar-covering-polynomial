@@ -7,6 +7,13 @@ public import ClarCovering.Lower6
 
 The hexagonal system `C52` has `c(C52, 27) = 1`, `c(C52, 26) ≤ 201` and `c(C52, 25) ≥ 57957`.
 Thus `c(C52, 26)^2 ≤ 40401 < 57957 ≤ c(C52, 25) c(C52, 27)`.
+
+Credit and licence. The plan of the proof (a lower bound from a list of bit masks, an upper bound
+from a complete enumeration that the kernel evaluates) is adapted from the file
+`proofs/arxiv-1912.03680.lean` of pull request 81549 of lefttosolve2/open-math-agents (author:
+GitHub user xor2k, licence Apache-2.0). `lowerAll` has the role of `L20` of that file. The
+theorem statements of this file are new. Licence of this file: MIT, with Apache-2.0 for the
+adapted parts.
 -/
 
 @[expose] public section

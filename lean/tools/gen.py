@@ -61,18 +61,31 @@ label is `ccp-lc`. The arXiv version gives it the number 4.3.
 > Numerical results suggest the following log-concave conjecture.
 > Conjecture. The Clar covering polynomial of a hexagonal system has log-concave coefficients.
 
-This file gives a counterexample. The counterexample is the hexagonal system `C52` with 52
-hexagons. The Clar number of `C52` is 27. The number `c(C52, 27)` is 1. The number `c(C52, 26)` is
-at most 201. The number `c(C52, 25)` is at least 57957. Thus `c(C52, 26)^2 < c(C52, 25) c(C52, 27)`.
-The index `k = 26` satisfies `0 < k < 27`.
+This file gives a counterexample. The counterexample is the set `C52` of 52 hexagons. Lean proves
+`c(C52, 27) = 1`, `c(C52, 26) ≤ 201` and `c(C52, 25) ≥ 57957`. Thus
+`c(C52, 26)^2 < c(C52, 25) c(C52, 27)`. The Clar number of `C52` is at least 27, because
+`c(C52, 27) = 1`. Thus the index `k = 26` satisfies `0 < k < C(C52)`. A program outside Lean
+finds that the Clar number is 27. Lean does not prove this.
+
+Credit and licence. The licence of this file is MIT, with Apache-2.0 for the parts that come from
+the file `statements/arxiv-1912.03680.lean` of pull request 81538 of the repository
+lefttosolve2/open-math-agents (author: GitHub user xor2k, licence Apache-2.0,
+https://github.com/lefttosolve2/open-math-agents/pull/81538). That file states Conjecture 4.1 of
+the same paper (sextet polynomials). These parts come from that file:
+
+* The Lean code of the six definitions `unitVec`, `cellDir`, `corners`, `verts`, `dedges` and
+  `IsHexagonalSystem` is copied without change. The docstrings of `unitVec`, `cellDir`, `corners`
+  and `verts` are copied (one has a small change). The docstrings of `dedges` and
+  `IsHexagonalSystem` are written again.
+* `IsClarCover` is adapted from the definition `IsResonant` of that file. `clarCount` is adapted
+  from the definition `s`. `ClarLogConcaveConjecture` is adapted from the statement `main`.
+* The list "How this file states the definitions" follows the list "Reading choices" of that
+  file. Some sentences are paraphrases of sentences of that list.
+* The set `C52`, the theorem statements about `C52` and the treatment of Clar covers as pairs
+  `(S, M)` are new.
 
 How this file states the definitions.
 
-* The six definitions `unitVec`, `cellDir`, `corners`, `verts`, `dedges` and `IsHexagonalSystem`
-  are copied from the file `statements/arxiv-1912.03680.lean` of pull request 81538 of the
-  repository lefttosolve2/open-math-agents (author: GitHub user xor2k, licence Apache-2.0). That
-  file states Conjecture 4.1 of the same paper (sextet polynomials). The copy lets a reader compare
-  the two statements. The docstrings are new.
 * The points of the triangular lattice are the pairs in `ℤ × ℤ`. The basis vectors have an angle of
   60 degrees. The six unit vectors are the elements of `unitVec`. A point `(a, b)` with `3 ∣ a - b`
   is the centre of a hexagon. Each other point is a vertex of the hexagonal lattice. The hexagon
@@ -82,13 +95,14 @@ How this file states the definitions.
 * A hexagonal system is given by the finite set `H` of the centres of its hexagons. The graph of
   `H` has the corners of the hexagons of `H` as vertices and the sides of the hexagons of `H` as
   edges. `verts H` is the set of vertices. `dedges H` holds each edge in the two directions.
-* `IsHexagonalSystem H` has four parts. `H` is not empty. Each element of `H` is a centre. `H` is
-  connected by steps between hexagons that share an edge. The equation
-  `2 * V + 2 * h = card (dedges H) + 2` holds. The last part is the Euler formula `V - E + h = 1`.
-  It says that each bounded face of the graph is a hexagon of `H`. Thus the union of the hexagons
-  has no hole. A connected set of hexagons without a hole gives a connected plane graph without cut
-  vertices. Lean checks the four parts for `C52`. Lean does not prove that the four parts are
-  equivalent to the definition of the paper.
+* `IsHexagonalSystem H` is the conjunction of four conditions. `H` is not empty. Each element of
+  `H` is a centre. `H` is connected by steps between hexagons that share an edge. The equation
+  `2 * V + 2 * h = card (dedges H) + 2` holds. The last condition is the Euler formula
+  `V - E + h = 1`. We read it as follows: each bounded face of the graph is a hexagon of `H`, and
+  thus the union of the hexagons has no hole. We also read the four conditions as a description
+  of the hexagonal systems of the paper. Lean checks the four conditions for `C52`. Lean does not
+  prove that the four conditions are equivalent to the definition of the paper. This reading is
+  not formalized.
 * `IsClarCover H S M` says that the pair `(S, M)` is a Clar cover of `H`. `S` is the set of the
   hexagon components. The hexagons of `S` are pairwise disjoint. `M` is the set of the edge
   components. `M` holds each of its edges in the two directions. `M` is a perfect matching of the
@@ -126,7 +140,10 @@ corners of one hexagon of `H` that differ by a unit vector. -/
 def dedges (H : Finset (ℤ × ℤ)) : Finset ((ℤ × ℤ) × (ℤ × ℤ)) :=
   H.biUnion fun c => (corners c ×ˢ corners c).filter fun p => p.2 - p.1 ∈ unitVec
 
-/-- `H` is the set of the centres of the hexagons of a hexagonal system. -/
+/-- Four conditions on the set `H` of centres: `H` is not empty, each element is a centre, `H` is
+connected by steps between hexagons that share an edge, and `2 * V + 2 * h = card (dedges H) + 2`.
+This file uses the four conditions as the Lean form of "hexagonal system". The equivalence with
+the definition of the paper is not formalized. -/
 def IsHexagonalSystem (H : Finset (ℤ × ℤ)) : Prop :=
   H.Nonempty ∧ (∀ c ∈ H, (3 : ℤ) ∣ c.1 - c.2) ∧
     (∀ c ∈ H, ∀ d ∈ H, Relation.ReflTransGen (fun x y => y ∈ H ∧ y - x ∈ cellDir) c d) ∧
@@ -147,7 +164,7 @@ noncomputable def clarCount (H : Finset (ℤ × ℤ)) (k : ℕ) : ℕ :=
     IsClarCover H p.1 p.2 ∧ p.1.card = k}
 
 /-- The conjecture: the Clar covering polynomial of a hexagonal system has log-concave
-coefficients. -/
+coefficients. The Lean statement has the hypothesis that `H` has a Kekulé structure. -/
 def ClarLogConcaveConjecture : Prop :=
   ∀ H : Finset (ℤ × ℤ), IsHexagonalSystem H → 0 < clarCount H 0 →
     ∀ k : ℕ, clarCount H k * clarCount H (k + 2) ≤ clarCount H (k + 1) ^ 2
@@ -220,6 +237,13 @@ public import ClarCovering.Defs
 
 The script `tools/gen.py` writes this file. The theorems of `Witness.lean` check each property of
 the data that the proofs use.
+
+Credit and licence. The names and the roles of the lists `cellL`, `parL`, `nbrL`, `partsL` and
+`kL` are adapted from the file `proofs/arxiv-1912.03680.lean` of pull request 81549 of
+lefttosolve2/open-math-agents (author: GitHub user xor2k, licence Apache-2.0,
+https://github.com/lefttosolve2/open-math-agents/pull/81549). The content of the lists is new.
+The table `vtab` and the number `top27` are new. Licence of this file: MIT, with Apache-2.0 for
+the adapted parts.
 -/
 
 @[expose] public section
@@ -284,7 +308,12 @@ for f in range(nfiles):
             'hexagons, part %d of %d\n\nThe script `tools/gen.py` writes this file. Each number is '
             'the bit mask of a set of 25 pairwise\ndisjoint hexagons of `C52`. The kernel checks '
             'each short list with the function `chunkB`. Each file\nimports the file before it. '
-            'Thus the files are built one after the other, and the memory use\nstays small.\n-/\n\n'
+            'Thus the files are built one after the other, and the memory use\nstays small.\n\n'
+            'Credit and licence. The layout (short lists of bit masks, one kernel check for each '
+            'list) is\nadapted from the file `proofs/arxiv-1912.03680.lean` of pull request 81549 '
+            'of\nlefttosolve2/open-math-agents (author: GitHub user xor2k, licence Apache-2.0). '
+            'The bit masks are new.\nLicence of this file: MIT, with Apache-2.0 for the adapted '
+            'parts.\n-/\n\n'
             '@[expose] public section\n\nnamespace ClarCovering\n\n' % (f + 1, nfiles)) + body
     text += '/-- The bit masks of part %d. -/\ndef lower%d : List ℕ :=\n%s\n\n' % (
         f + 1, f + 1, wrap(names, indent='  ').replace(',', ' ++'))

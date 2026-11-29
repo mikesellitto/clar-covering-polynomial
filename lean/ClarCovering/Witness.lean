@@ -7,6 +7,27 @@ public import ClarCovering.Data
 # Properties of the counterexample `C52`
 
 The kernel checks each finite fact of this file with `decide +kernel`.
+
+Credit and licence. The structure of this file is adapted from the file
+`proofs/arxiv-1912.03680.lean` of pull request 81549 of lefttosolve2/open-math-agents (author:
+GitHub user xor2k, licence Apache-2.0, https://github.com/lefttosolve2/open-math-agents/pull/81549).
+That file disproves Conjecture 4.1 of the same paper with a system of 42 hexagons. These 27
+declarations have a counterpart in that file and are adapted from it:
+
+* with the same name: `cellAt`, `K0`, `maskSet`, `setOf`, `goodB`, `mem_maskSet`, `good_spec`,
+  `setOf_inj`, `cellAt_mem`, `cellAt_inj`, `reach`, `hex0`, `factCentre`, `factEuler`, `factPar`,
+  `factD`, `factK1`, `factK2`, `factK3`, `factK4`,
+* with a new name: `adjB` (from `compatB`), `mem_C52` (from `mem_H0`), `factK5` (from the fourth
+  condition on `K0`), `factP1` (from `factParts2`), `factP2` (from `factParts1`), `lower_bound`
+  (from `lower`), `upper_bound` (from `upper`).
+
+A comparison of commit 4344213 (before this note was added) gave this result: of the 413 lines
+of this file with more than 12 characters, 47 lines are identical to lines of that file. 26 of these 47 lines are the line `decide +kernel`. The other 57 declarations are new.
+The new parts are: the facts about lists (`fCells` to `fP1`) and the lemmas that derive the
+facts about finite sets from them, the table of vertices with `nbF` and `restL`, the bound for
+perfect matchings in `upper_bound`, and `chunkB`, `GoodList`, `chunk_spec`, `good_append`.
+
+Licence of this file: MIT, with Apache-2.0 for the adapted parts.
 -/
 
 @[expose] public section

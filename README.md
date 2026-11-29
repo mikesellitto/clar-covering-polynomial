@@ -2,7 +2,7 @@
 
 This repository gives a counterexample to a conjecture of Guanru Li, Lily Li Liu and Yi Wang.
 The conjecture says that the Clar covering polynomial of a hexagonal system has log-concave coefficients.
-The counterexample is a hexagonal system with 52 hexagons. Lean 4 checks the proof.
+The counterexample is a hexagonal system with 52 hexagons. Lean 4 checks the proof. The Lean statement and the Lean proof are adapted from a Lean disproof of a different conjecture of the same paper by the GitHub user xor2k. See "Licence and credit".
 
 The unimodal conjecture of Zhang and Zhang for the same polynomial is not refuted.
 
@@ -97,7 +97,7 @@ Properties of C52 (the program `verify.py` checks each one):
 
 ## The numbers
 
-The Clar covering polynomial of C52 has degree 27. The coefficients c(C52, 0), ..., c(C52, 27) are:
+The program `verify.py` gives these numbers. The Clar covering polynomial of C52 has degree 27. The coefficients c(C52, 0), ..., c(C52, 27) are:
 
 ```
 123851055673, 1851369084747, 13224976620447, 60078166038156, 194855220104784,
@@ -114,7 +114,7 @@ The last three coefficients are c(C52, 25) = 62832, c(C52, 26) = 201 and c(C52, 
 Thus the inequality a_(k−1) a_(k+1) ≤ a_k^2 is false for k = 26, and 0 < 26 < 27.
 The index 26 is the only index where the inequality is false. The coefficients are unimodal.
 
-Lean proves less than the full polynomial. Lean proves c(C52, 27) = 1, c(C52, 26) ≤ 201 and c(C52, 25) ≥ 57957.
+Lean proves less than the full polynomial. Lean proves c(C52, 27) = 1, c(C52, 26) ≤ 201 and c(C52, 25) ≥ 57957. Lean does not prove that the degree is 27. Lean proves that the degree is at least 27, and this is sufficient for 0 < 26 < n.
 These three facts give c(C52, 26)^2 ≤ 40401 < 57957 ≤ c(C52, 25) · c(C52, 27).
 The number 57957 is the number of sets of 25 pairwise disjoint hexagons of C52.
 
@@ -182,7 +182,7 @@ theorem clarLogConcaveConjecture_false : ¬ ClarLogConcaveConjecture
 Notes on the statements.
 
 - A hexagonal system is given by the finite set `H` of the centres of its hexagons. The graph of `H` has the corners of the hexagons as vertices and the sides of the hexagons as edges. `dedges H` holds each edge in the two directions.
-- `IsHexagonalSystem H` has four parts: `H` is not empty, each element of `H` is a centre, `H` is connected by steps between hexagons that share an edge, and the Euler formula V − E + h = 1 holds in the form 2V + 2h = card (dedges H) + 2.
+- `IsHexagonalSystem H` has four parts: `H` is not empty, each element of `H` is a centre, `H` is connected by steps between hexagons that share an edge, and the Euler formula V − E + h = 1 holds in the form 2V + 2h = card (dedges H) + 2. We read the Euler formula as "no hole". This reading is not formalized.
 - `IsClarCover H S M` says that `S` is a set of pairwise disjoint hexagons of `H` and that `M` is a perfect matching of the other vertices. `M` holds each edge in the two directions. Thus one Clar cover of the paper is exactly one pair `(S, M)`.
 - `clarCount H k` is c(H, k).
 - `ClarLogConcaveConjecture` uses the inequality c(H, k) c(H, k + 2) ≤ c(H, k + 1)^2 for all k ≥ 0. For k + 2 > C(H) the inequality is true because c(H, k + 2) = 0. Thus the statement is equivalent to the inequality for 0 < k < n of the paper.
@@ -255,7 +255,7 @@ The finite facts in `Witness.lean` are facts about lists, not about finite sets.
 
 As far as we know, the counterexample is new. We found no earlier statement that this conjecture is false.
 
-A related result exists. On 2026-11-29 the GitHub user xor2k opened the pull requests 81538 (statement, merged at 15:54 UTC) and 81549 (proof, open at 18:30 UTC) in the repository `lefttosolve2/open-math-agents`. They disprove Conjecture 4.1 of the same paper: the sextet polynomial of a hexagonal system has log-concave coefficients. Their counterexample has 42 hexagons. The pull requests do not mention the Clar covering polynomial. This repository is about a different conjecture (the third conjecture of the same section) and a different system.
+A related result exists. On 2026-11-29 the GitHub user xor2k opened the pull requests 81538 (statement, merged at 15:54 UTC) and 81549 (proof, open at 18:30 UTC) in the repository `lefttosolve2/open-math-agents`. They disprove Conjecture 4.1 of the same paper: the sextet polynomial of a hexagonal system has log-concave coefficients. Their counterexample has 42 hexagons. The pull requests do not mention the Clar covering polynomial. This repository is about a different conjecture (the third conjecture of the same section) and a different system. The Lean statement and the Lean proof of this repository are adapted from those pull requests. See "Licence and credit".
 
 The independence polynomial of a tree is not always log-concave (O. Kadrawi, V. E. Levit, arXiv:2305.01784, and later papers). The counterexample of this repository is related: the tree of hexagons of C52 has an independence polynomial σ such that σ(x + 1) is not log-concave. We found no paper that draws the consequence for Clar covering polynomials.
 
@@ -282,8 +282,46 @@ Limits of the searches.
 
 ## Licence and credit
 
-The licence of this repository is MIT (file `LICENSE`), with one exception.
+The licence of this repository is MIT (file `LICENSE`), with Apache-2.0 for the parts that are copied or adapted from the repository `lefttosolve2/open-math-agents`. The text of the Apache License 2.0 is in `LICENSES/Apache-2.0.txt`.
 
-The six Lean definitions `unitVec`, `cellDir`, `corners`, `verts`, `dedges` and `IsHexagonalSystem` are copied from the file `statements/arxiv-1912.03680.lean` of pull request 81538 of `lefttosolve2/open-math-agents` (author: GitHub user xor2k). That repository has the Apache License 2.0. The text of that licence is in `LICENSES/Apache-2.0.txt`. The docstrings of the six definitions were written again. The copy lets a reader compare the statement of this repository with the statement for Conjecture 4.1.
+The Lean statement and the Lean proof of this repository are adapted from two files of the GitHub user xor2k in that repository (licence Apache-2.0):
 
-The method of the upper bound (a partition of the hexagons into parts and a complete enumeration) and the method of the lower bound (one Kekulé structure in which each hexagon is alternating) follow the description of pull request 81549. The Lean proofs of this repository were written independently, for Clar covers in place of resonant patterns.
+- the statement file `statements/arxiv-1912.03680.lean` of pull request 81538 (https://github.com/lefttosolve2/open-math-agents/pull/81538),
+- the proof file `proofs/arxiv-1912.03680.lean` of pull request 81549 (https://github.com/lefttosolve2/open-math-agents/pull/81549).
+
+Those files disprove Conjecture 4.1 of the same paper (sextet polynomials) with a system of 42 hexagons. The agent that wrote this repository read the statement file in full. It read the first 220 lines of the proof file and the list of the declarations of the proof file. Then it wrote the files of this repository. The Lean proofs of this repository were not written independently.
+
+The inventory below compares commit 4344213 with the two files. A line counts if it has more than 12 characters after the removal of extra spaces.
+
+Statement (`lean/Challenge.lean` and `lean/ClarCovering/Defs.lean`, 10 definitions):
+
+- Copied without change (6): the Lean code of `unitVec`, `cellDir`, `corners`, `verts`, `dedges`, `IsHexagonalSystem`. The docstrings of `unitVec`, `cellDir`, `corners` and `verts` are copied (one has a small change). 14 lines are identical to lines of the statement file.
+- Adapted (3): `IsClarCover` from `IsResonant`, `clarCount` from `s`, `ClarLogConcaveConjecture` from `main`. The header list "How this file states the definitions" follows the list "Reading choices" of the statement file, and some sentences are paraphrases.
+- New (1): `C52`. The 10 theorem statements about `C52` and about the conjecture are new. The treatment of a Clar cover as a pair (S, M) with a perfect matching M is new.
+
+`lean/ClarCovering/General.lean` (16 declarations, 45 of 281 lines identical to lines of the proof file):
+
+- Adapted (8): `cover_of_kekule` from `resonant_of_matching`, `incB` from `sortedB`, `incB_nodup` from `sortedB_pairwise`, `enumParts` from `enum`, `card_le_length_parts` from `card_le_parts`, `enumParts_complete` from `enum_complete`, `clarSet_finite` from `finiteA`, `length_le_clarCount` from `lower`. `incB` and `incB_nodup` are almost copies.
+- New (8): `mem_verts`, `dedges_fst_mem`, `restrictK`, `matchings`, `pmCount`, `encard_exists_mem_le`, `matchings_empty`, `pmCount_sound`.
+
+`lean/ClarCovering/Witness.lean` (84 declarations, 47 of 413 lines identical to lines of the proof file, and 26 of these 47 lines are the line `decide +kernel`):
+
+- Adapted (27). With the same name (20): `cellAt`, `K0`, `maskSet`, `setOf`, `goodB`, `mem_maskSet`, `good_spec`, `setOf_inj`, `cellAt_mem`, `cellAt_inj`, `reach`, `hex0`, `factCentre`, `factEuler`, `factPar`, `factD`, `factK1`, `factK2`, `factK3`, `factK4`. With a new name (7): `adjB` from `compatB`, `mem_C52` from `mem_H0`, `factK5` from the fourth condition on `K0`, `factP1` from `factParts2`, `factP2` from `factParts1`, `lower_bound` from `lower`, `upper_bound` from `upper`.
+- New (57): the facts about lists and the lemmas that derive the facts about finite sets from them, the table of vertices with `nbF` and `restL`, the bound for perfect matchings in `upper_bound`, and `chunkB`, `GoodList`, `chunk_spec`, `good_append`.
+
+`lean/ClarCovering/Data.lean` (42 declarations):
+
+- Adapted (5): the names and the roles of the lists `cellL`, `parL`, `nbrL`, `partsL`, `kL`. Their content is new.
+- New (37): `top27`, and `vtab` with the 35 short lists that form `kL` and `vtab`.
+
+`lean/ClarCovering/Lower1.lean` to `Lower6.lean`: the layout (short lists of bit masks, one kernel check for each list) is adapted from the lists `c20_0` to `c20_32` and the theorems `factGood20_0` to `factGood20_32` of the proof file. The 57957 bit masks are new. The only lines that are identical to lines of the proof file are the lines `decide +kernel`.
+
+`lean/ClarCovering/Main.lean` (22 declarations): the plan of the proof is adapted. `lowerAll` has the role of `L20`. The other declarations and all theorem statements are new. The only identical lines are 5 lines `decide +kernel`.
+
+New files: `verify.py`, `lean/tools/gen.py`, `lean/tools/data.py`, `lean/Audit.lean`, this README.
+
+Limits of the inventory:
+
+- The count of identical lines is a lower bound for the similarity. A line with a changed name is not counted.
+- The split between "adapted" and "new" for single declarations was made by the agent that wrote the files. A declaration that is marked "new" can still use an idea of the proof file.
+- The counterexample itself is not adapted. The tree of hexagons is different, and the search for it was a separate work.

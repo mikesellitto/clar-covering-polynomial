@@ -7,6 +7,13 @@ public import ClarCovering.Defs
 
 The script `tools/gen.py` writes this file. The theorems of `Witness.lean` check each property of
 the data that the proofs use.
+
+Credit and licence. The names and the roles of the lists `cellL`, `parL`, `nbrL`, `partsL` and
+`kL` are adapted from the file `proofs/arxiv-1912.03680.lean` of pull request 81549 of
+lefttosolve2/open-math-agents (author: GitHub user xor2k, licence Apache-2.0,
+https://github.com/lefttosolve2/open-math-agents/pull/81549). The content of the lists is new.
+The table `vtab` and the number `top27` are new. Licence of this file: MIT, with Apache-2.0 for
+the adapted parts.
 -/
 
 @[expose] public section

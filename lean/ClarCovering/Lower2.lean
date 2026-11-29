@@ -9,6 +9,11 @@ The script `tools/gen.py` writes this file. Each number is the bit mask of a set
 disjoint hexagons of `C52`. The kernel checks each short list with the function `chunkB`. Each file
 imports the file before it. Thus the files are built one after the other, and the memory use
 stays small.
+
+Credit and licence. The layout (short lists of bit masks, one kernel check for each list) is
+adapted from the file `proofs/arxiv-1912.03680.lean` of pull request 81549 of
+lefttosolve2/open-math-agents (author: GitHub user xor2k, licence Apache-2.0). The bit masks are new.
+Licence of this file: MIT, with Apache-2.0 for the adapted parts.
 -/
 
 @[expose] public section
