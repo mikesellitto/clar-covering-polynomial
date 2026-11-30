@@ -4,6 +4,8 @@ This repository gives a counterexample to a conjecture of Guanru Li, Lily Li Liu
 The conjecture says that the Clar covering polynomial of a hexagonal system has log-concave coefficients.
 The counterexample is a hexagonal system with 52 hexagons. Lean 4 checks the proof. The Lean statement and the Lean proof are adapted from a Lean disproof of a different conjecture of the same paper by the GitHub user xor2k. See "Licence and credit".
 
+Palomar registered the Lean proof as [PALOMAR-2026-11-30-000018](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000018&version=1). The registered commit is `6f13a0c3f2a20130afefe1b8278dce660bf5b30d`.
+
 The unimodal conjecture of Zhang and Zhang for the same polynomial is not refuted.
 
 ## The conjecture
